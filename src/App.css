@@ -182,3 +182,18 @@
     border-right-color: var(--border);
   }
 }
+/* اصلاح رنگ نوشته‌های داخل کادرها */
+input,
+textarea,
+select {
+  color: #333333 !important;
+  background-color: #ffffff !important;
+  -webkit-text-fill-color: #333333 !important;
+}
+
+/* رنگ متن راهنما */
+input::placeholder,
+textarea::placeholder {
+  color: #999999 !important;
+  opacity: 1;
+}
