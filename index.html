@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta name="theme-color" content="#792d40" />
+
+    <meta
+      name="description"
+      content="سامانه مدیریت و محاسبه قیمت محصولات خوشمزه"
+    />
+
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>خوشمزه | محاسبه قیمت محصولات</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/service-worker.js")
+            .catch((error) =>
+              console.error("Service Worker registration failed:", error)
+            );
+        });
+      }
+    </script>
+  </body>
+</html>
