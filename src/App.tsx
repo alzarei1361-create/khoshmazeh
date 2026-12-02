@@ -77,15 +77,21 @@ export default function App() {
 
   const currentProduct = products.find(p => p.id === selected);
 
+  // اصلاح رنگ نوشته‌های کادرها
   const inputStyle: React.CSSProperties = {
     width: "100%",
     padding: 13,
     borderRadius: 11,
-    border: "1px solid #e8dcd5",
+    border: "1px solid #d8c8c0",
     fontSize: 15,
     boxSizing: "border-box",
-    background: "#fff",
-    fontFamily: "Tahoma"
+    backgroundColor: "#ffffff",
+    color: "#222222",
+    WebkitTextFillColor: "#222222",
+    caretColor: "#792d40",
+    fontFamily: "Tahoma, Arial, sans-serif",
+    colorScheme: "light",
+    outlineColor: "#792d40"
   };
 
   const buttonStyle: React.CSSProperties = {
@@ -107,8 +113,11 @@ export default function App() {
   };
 
   const addMaterial = () => {
-    if (!materialName.trim() || !materialPrice ||
-        Number(materialPrice) < 0) {
+    if (
+      !materialName.trim() ||
+      !materialPrice ||
+      Number(materialPrice) < 0
+    ) {
       alert("نام و قیمت معتبر وارد کنید");
       return;
     }
@@ -153,8 +162,12 @@ export default function App() {
 
     if (price === null) return;
 
-    if (!name.trim() || Number(price) < 0 ||
-        price.trim() === "") {
+    if (
+      !name.trim() ||
+      Number(price) < 0 ||
+      price.trim() === "" ||
+      !Number.isFinite(Number(price))
+    ) {
       alert("اطلاعات واردشده معتبر نیست");
       return;
     }
@@ -388,9 +401,41 @@ export default function App() {
         paddingBottom: 90
       }}
     >
+      {/* تنظیم عمومی رنگ ورودی‌ها */}
+      <style>
+        {`
+          input,
+          textarea,
+          select {
+            color: #222222 !important;
+            -webkit-text-fill-color: #222222 !important;
+            background-color: #ffffff !important;
+            color-scheme: light;
+            font-family: Tahoma, Arial, sans-serif !important;
+          }
+
+          input::placeholder,
+          textarea::placeholder {
+            color: #999999 !important;
+            -webkit-text-fill-color: #999999 !important;
+            opacity: 1;
+          }
+
+          input:-webkit-autofill,
+          input:-webkit-autofill:hover,
+          input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #222222 !important;
+            box-shadow: 0 0 0 1000px #ffffff inset !important;
+          }
+
+          select option {
+            color: #222222 !important;
+            background: #ffffff !important;
+          }
+        `}
+      </style>
 
       {/* سربرگ */}
-
       <header
         style={{
           background: "#792d40",
@@ -450,16 +495,12 @@ export default function App() {
           padding: "18px 15px"
         }}
       >
-
         {/* صفحه اصلی */}
-
         {tab === "home" && (
           <>
             <h3 style={{ margin: "5px 0 15px" }}>
               داشبورد مدیریت
             </h3>
-
-            {/* آمار */}
 
             <div
               style={{
@@ -468,13 +509,7 @@ export default function App() {
                 gap: 12
               }}
             >
-              <div
-                style={{
-                  ...card,
-                  marginBottom: 0,
-                  background: "#fff"
-                }}
-              >
+              <div style={{ ...card, marginBottom: 0 }}>
                 <div style={{ fontSize: 27 }}>▤</div>
 
                 <div style={{ color: "#8c7775", fontSize: 12 }}>
@@ -493,12 +528,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div
-                style={{
-                  ...card,
-                  marginBottom: 0
-                }}
-              >
+              <div style={{ ...card, marginBottom: 0 }}>
                 <div style={{ fontSize: 27 }}>▣</div>
 
                 <div style={{ color: "#8c7775", fontSize: 12 }}>
@@ -517,8 +547,6 @@ export default function App() {
                 </div>
               </div>
             </div>
-
-            {/* محاسبه قیمت */}
 
             <div
               onClick={() => setTab("calculate")}
@@ -555,8 +583,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* دسترسی سریع */}
-
             <h3 style={{ marginTop: 25 }}>
               دسترسی سریع
             </h3>
@@ -575,7 +601,8 @@ export default function App() {
                   marginBottom: 0,
                   textAlign: "right",
                   cursor: "pointer",
-                  fontFamily: "Tahoma"
+                  fontFamily: "Tahoma",
+                  color: "#392c2d"
                 }}
               >
                 <div style={{ fontSize: 25 }}>＋</div>
@@ -592,7 +619,8 @@ export default function App() {
                   marginBottom: 0,
                   textAlign: "right",
                   cursor: "pointer",
-                  fontFamily: "Tahoma"
+                  fontFamily: "Tahoma",
+                  color: "#392c2d"
                 }}
               >
                 <div style={{ fontSize: 25 }}>▣</div>
@@ -602,8 +630,6 @@ export default function App() {
                 </div>
               </button>
             </div>
-
-            {/* آخرین محصولات */}
 
             <h3 style={{ marginTop: 25 }}>
               محصولات ثبت‌شده
@@ -642,8 +668,6 @@ export default function App() {
               </div>
             ))}
 
-            {/* پشتیبان */}
-
             <section style={{ ...card, marginTop: 22 }}>
               <strong>مدیریت اطلاعات</strong>
 
@@ -681,7 +705,6 @@ export default function App() {
         )}
 
         {/* مواد اولیه */}
-
         {tab === "materials" && (
           <>
             <h3>مدیریت مواد اولیه</h3>
@@ -737,14 +760,23 @@ export default function App() {
 
                 <div style={{ display: "flex", gap: 8 }}>
                   <button
-                    style={{ ...buttonStyle, flex: 1, background: "#eee4df", color: "#792d40" }}
+                    style={{
+                      ...buttonStyle,
+                      flex: 1,
+                      background: "#eee4df",
+                      color: "#792d40"
+                    }}
                     onClick={() => editMaterial(m)}
                   >
                     ویرایش
                   </button>
 
                   <button
-                    style={{ ...buttonStyle, flex: 1, background: "#a83b43" }}
+                    style={{
+                      ...buttonStyle,
+                      flex: 1,
+                      background: "#a83b43"
+                    }}
                     onClick={() => deleteMaterial(m.id)}
                   >
                     حذف
@@ -756,7 +788,6 @@ export default function App() {
         )}
 
         {/* محصولات */}
-
         {tab === "products" && (
           <>
             <h3>مدیریت محصولات</h3>
@@ -807,7 +838,10 @@ export default function App() {
                   </button>
 
                   <button
-                    style={{ ...buttonStyle, background: "#a83b43" }}
+                    style={{
+                      ...buttonStyle,
+                      background: "#a83b43"
+                    }}
                     onClick={() => deleteProduct(p.id)}
                   >
                     حذف
@@ -819,7 +853,6 @@ export default function App() {
         )}
 
         {/* محاسبه قیمت */}
-
         {tab === "calculate" && (
           <>
             <h3>محاسبه قیمت محصول</h3>
@@ -1006,7 +1039,13 @@ export default function App() {
                   <div style={{ textAlign: "center", padding: 20 }}>
                     <div>قیمت نهایی فروش</div>
 
-                    <div style={{ fontSize: 30, fontWeight: "bold", marginTop: 12 }}>
+                    <div
+                      style={{
+                        fontSize: 30,
+                        fontWeight: "bold",
+                        marginTop: 12
+                      }}
+                    >
                       {money(calculations.finalPrice)}
                     </div>
 
@@ -1019,11 +1058,9 @@ export default function App() {
             )}
           </>
         )}
-
       </main>
 
       {/* منوی پایین صفحه */}
-
       <nav
         style={{
           position: "fixed",
@@ -1066,7 +1103,6 @@ export default function App() {
           </button>
         ))}
       </nav>
-
     </div>
   );
 }
